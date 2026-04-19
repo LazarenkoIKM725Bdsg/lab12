@@ -1,0 +1,65 @@
+#include <iostream>
+using namespace std;
+
+const int ROWS = 10;
+const int COLS = 15;
+
+void sortArray(int arr[], int size)
+{
+    for (int i = 0; i < size - 1; i++)
+    {
+        for (int j = 0; j < size - 1; j++)
+        {
+            if (arr[j] > arr[j + 1])
+            {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+
+int main()
+{
+    int matrix[ROWS][COLS];
+    int maxCols[COLS];
+
+    cout << "Enter matrix (10x15):\n";
+    for (int i = 0; i < ROWS; i++)
+    {
+        for (int j = 0; j < COLS; j++)
+        {
+            cin >> matrix[i][j];
+        }
+    }
+
+    for (int j = 0; j < COLS; j++)
+    {
+        int max = matrix[0][j];
+
+        for (int i = 1; i < ROWS; i++)
+        {
+            if (matrix[i][j] > max)
+                max = matrix[i][j];
+        }
+
+        maxCols[j] = max;
+    }
+
+    cout << "Max elements of columns:\n";
+    for (int i = 0; i < COLS; i++)
+    {
+        cout << maxCols[i] << " ";
+    }
+
+    sortArray(maxCols, COLS);
+
+    cout << "\nSorted array:\n";
+    for (int i = 0; i < COLS; i++)
+    {
+        cout << maxCols[i] << " ";
+    }
+
+    return 0;
+}
